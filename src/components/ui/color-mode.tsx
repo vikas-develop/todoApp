@@ -14,7 +14,9 @@ export function ColorModeProvider(props: ColorModeProviderProps) {
     <ThemeProvider 
       attribute='class' 
       disableTransitionOnChange 
-      enableSystem
+      enableSystem={false}
+      defaultTheme="light"
+      storageKey="todo-app-theme"
       {...props} 
     />
   )

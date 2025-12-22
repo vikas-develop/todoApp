@@ -7,6 +7,7 @@ import { motion } from 'framer-motion'
 import { PriorityIndicator } from './PriorityIndicator'
 import { DueDatePicker } from './DueDatePicker'
 import { CategoryTag } from './CategoryTag'
+import { useColorModeValue } from './ui/color-mode'
 import type { Todo, Priority } from '../types'
 
 interface TodoItemProps {
@@ -30,6 +31,15 @@ export function TodoItem({
 }: TodoItemProps) {
   const [isEditing, setIsEditing] = useState(false)
   const [editText, setEditText] = useState(todo.text)
+
+  // Theme colors
+  const bgSecondary = useColorModeValue('#E5E5E5', '#2d2d2d')
+  const bgTertiary = useColorModeValue('#FFFFFF', '#3d3d3d')
+  const textSecondary = useColorModeValue('#000000', '#E5E5E5')
+  const textTertiary = useColorModeValue('#666666', '#999999')
+  const borderPrimary = useColorModeValue('#000000', '#4d4d4d')
+  const borderHover = useColorModeValue('#CCCCCC', '#3d3d3d')
+  const dragBorder = useColorModeValue('#666666', '#5d5d5d')
 
   const {
     attributes,
@@ -98,9 +108,9 @@ export function TodoItem({
       <Box
         p={5}
         borderRadius="xl"
-        bg="#E5E5E5"
+        bg={bgSecondary}
         border="2px solid"
-        borderColor={isDragging ? '#666666' : '#000000'}
+        borderColor={isDragging ? dragBorder : borderPrimary}
         boxShadow={
           isDragging
             ? '0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4)'
@@ -128,10 +138,10 @@ export function TodoItem({
             _active={{ cursor: 'grabbing' }}
             p={1}
             borderRadius="md"
-            _hover={{ bg: '#CCCCCC' }}
+            _hover={{ bg: borderHover }}
             transition="background 0.2s"
           >
-            <MdDragIndicator size={20} color="#666666" />
+            <MdDragIndicator size={20} color={textTertiary} />
           </Box>
           <Box
             onClick={(e) => {
@@ -161,29 +171,29 @@ export function TodoItem({
                 onKeyDown={handleKeyDown}
                 onBlur={handleSave}
                 autoFocus
-                bg="#FFFFFF"
+                bg={bgTertiary}
                 border="2px solid"
-                borderColor="#000000"
+                borderColor={borderPrimary}
                 borderRadius="md"
                 px={2}
                 py={1}
                 fontSize="md"
-                color="#000000"
+                color={textSecondary}
                 _focus={{
-                  borderColor: '#000000',
+                  borderColor: borderPrimary,
                   boxShadow: '0 0 0 2px rgba(0, 0, 0, 0.2)',
                 }}
               />
               <IconButton
                 aria-label="Save"
                 size="xs"
-                bg="#000000"
-                color="#E5E5E5"
+                bg={borderPrimary}
+                color={bgSecondary}
                 onClick={handleSave}
                 borderRadius="md"
                 _hover={{
-                  bg: '#E5E5E5',
-                  color: '#000000',
+                  bg: bgSecondary,
+                  color: textSecondary,
                 }}
               >
                 <MdCheck size={16} />
@@ -191,15 +201,15 @@ export function TodoItem({
               <IconButton
                 aria-label="Cancel"
                 size="xs"
-                bg="#E5E5E5"
-                color="#000000"
+                bg={bgSecondary}
+                color={textSecondary}
                 border="1px solid"
-                borderColor="#000000"
+                borderColor={borderPrimary}
                 onClick={handleCancel}
                 borderRadius="md"
                 _hover={{
-                  bg: '#000000',
-                  color: '#E5E5E5',
+                  bg: borderPrimary,
+                  color: bgSecondary,
                 }}
               >
                 <MdClose size={16} />
@@ -215,7 +225,7 @@ export function TodoItem({
               >
                 <Text
                   as={todo.completed ? 's' : 'span'}
-                  color={todo.completed ? '#666666' : '#000000'}
+                  color={todo.completed ? textTertiary : textSecondary}
                   fontSize="md"
                   fontWeight={todo.completed ? '400' : '500'}
                   flex="1"
@@ -244,17 +254,17 @@ export function TodoItem({
               <IconButton
                 aria-label="Edit todo"
                 size="sm"
-                bg="#E5E5E5"
-                color="#000000"
+                bg={bgSecondary}
+                color={textSecondary}
                 border="1px solid"
-                borderColor="#000000"
+                borderColor={borderPrimary}
                 variant="outline"
                 onClick={handleEdit}
                 borderRadius="md"
                 _hover={{
-                  bg: '#000000',
-                  color: '#E5E5E5',
-                  borderColor: '#E5E5E5',
+                  bg: borderPrimary,
+                  color: bgSecondary,
+                  borderColor: bgSecondary,
                 }}
                 transition="all 0.2s"
               >
@@ -267,17 +277,17 @@ export function TodoItem({
           <IconButton
             aria-label="Delete todo"
             size="sm"
-            bg="#E5E5E5"
-            color="#000000"
+            bg={bgSecondary}
+            color={textSecondary}
             border="1px solid"
-            borderColor="#000000"
+            borderColor={borderPrimary}
             variant="outline"
             onClick={() => onDelete(todo.id)}
             borderRadius="md"
             _hover={{
-              bg: '#000000',
-              color: '#E5E5E5',
-              borderColor: '#E5E5E5',
+              bg: borderPrimary,
+              color: bgSecondary,
+              borderColor: bgSecondary,
               transform: 'scale(1.1)',
             }}
             transition="all 0.2s"
@@ -289,7 +299,7 @@ export function TodoItem({
       
       {/* Priority, Due Date, and Categories */}
       {(todo.priority && todo.priority !== 'none') || todo.dueDate || (todo.categories && todo.categories.length > 0) ? (
-        <HStack gap={3} align="center" flexWrap="wrap" pt={2} borderTop="1px solid" borderColor="#CCCCCC">
+        <HStack gap={3} align="center" flexWrap="wrap" pt={2} borderTop="1px solid" borderColor={borderHover}>
           {todo.priority && todo.priority !== 'none' && (
             <Box onClick={(e) => e.stopPropagation()}>
               <PriorityIndicator priority={todo.priority} size="sm" showLabel />

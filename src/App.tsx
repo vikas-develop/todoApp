@@ -11,6 +11,7 @@ import { ThemeToggle } from './components/ThemeToggle'
 import { DataManagement } from './components/DataManagement'
 import { LoadingState } from './components/LoadingState'
 import { useTodoStore } from './store/todoStore'
+import { useColorModeValue } from './components/ui/color-mode'
 import type { Priority } from './types'
 
 function App() {
@@ -57,6 +58,16 @@ function App() {
 
   const availableCategories = getAllCategories()
   const analytics = getAnalytics()
+
+  // Theme colors
+  const bgPrimary = useColorModeValue('#000000', '#1a1a1a')
+  const bgSecondary = useColorModeValue('#E5E5E5', '#2d2d2d')
+  const textPrimary = useColorModeValue('#FFFFFF', '#FFFFFF')
+  const textSecondary = useColorModeValue('#000000', '#E5E5E5')
+  const textTertiary = useColorModeValue('#666666', '#999999')
+  const textMuted = useColorModeValue('#CCCCCC', '#666666')
+  const borderPrimary = useColorModeValue('#000000', '#4d4d4d')
+  const borderSecondary = useColorModeValue('#CCCCCC', '#3d3d3d')
 
   // Wrapped actions with toast notifications
   const handleAddTodo = (text: string, priority?: Priority, dueDate?: number | null, categories?: string[]) => {
@@ -198,7 +209,7 @@ function App() {
 
   if (isLoading) {
     return (
-      <Box minH="100vh" display="flex" alignItems="center" justifyContent="center" py={12} px={4} bg="#000000">
+      <Box minH="100vh" display="flex" alignItems="center" justifyContent="center" py={12} px={4} bg={bgPrimary}>
         <Container maxW="3xl" w="100%">
           <LoadingState />
         </Container>
@@ -207,7 +218,7 @@ function App() {
   }
 
   return (
-    <Box minH="100vh" display="flex" alignItems="center" justifyContent="center" py={12} px={4} bg="#000000">
+    <Box minH="100vh" display="flex" alignItems="center" justifyContent="center" py={12} px={4} bg={bgPrimary}>
       <Container maxW="3xl" w="100%">
         <VStack gap={8} align="stretch">
           {/* Header */}
@@ -217,11 +228,11 @@ function App() {
                 size="3xl" 
                 mb={3}
                 fontWeight="800"
-                color="#FFFFFF"
+                color={textPrimary}
               >
                 ✨ Todo App
               </Heading>
-              <Text color="#CCCCCC" fontSize="lg" fontWeight="500">
+              <Text color={textMuted} fontSize="lg" fontWeight="500">
                 Organize your life, one task at a time
               </Text>
             </Box>
@@ -232,10 +243,10 @@ function App() {
           <Box
             p={6}
             borderRadius="2xl"
-            bg="#E5E5E5"
+            bg={bgSecondary}
             boxShadow="0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2)"
             border="2px solid"
-            borderColor="#000000"
+            borderColor={borderPrimary}
           >
             <TodoInput onAdd={handleAddTodo} availableCategories={availableCategories} />
           </Box>
@@ -262,16 +273,16 @@ function App() {
                 px={4}
                 py={1.5}
                 borderRadius="full"
-                bg="#E5E5E5"
-                color="#000000"
+                bg={bgSecondary}
+                color={textSecondary}
                 fontSize="sm"
                 fontWeight="600"
                 border="1px solid"
-                borderColor="#000000"
+                borderColor={borderPrimary}
               >
                 {completedCount} / {totalCount} completed
                 {filteredTodos.length !== totalCount && (
-                  <Text as="span" color="#666666" ml={2}>
+                  <Text as="span" color={textTertiary} ml={2}>
                     ({filteredTodos.length} shown)
                   </Text>
                 )}
@@ -279,10 +290,10 @@ function App() {
               {completedCount > 0 && (
                 <Button
                   size="sm"
-                  bg="#000000"
-                  color="#E5E5E5"
+                  bg={bgPrimary}
+                  color={bgSecondary}
                   border="2px solid"
-                  borderColor="#000000"
+                  borderColor={borderPrimary}
                   onClick={handleClearCompleted}
                   borderRadius="full"
                   fontWeight="600"
@@ -290,9 +301,9 @@ function App() {
                   py={2}
                   boxShadow="0 2px 4px rgba(0, 0, 0, 0.2)"
                   _hover={{
-                    bg: '#E5E5E5',
-                    color: '#000000',
-                    borderColor: '#000000',
+                    bg: bgSecondary,
+                    color: textSecondary,
+                    borderColor: borderPrimary,
                     transform: 'translateY(-1px)',
                     boxShadow: '0 4px 6px rgba(0, 0, 0, 0.3)',
                   }}
@@ -312,14 +323,14 @@ function App() {
             <HStack gap={2} flexWrap="wrap" justify="center">
               <Button
                 size="sm"
-                bg={selectedCategory === null ? '#000000' : '#E5E5E5'}
-                color={selectedCategory === null ? '#E5E5E5' : '#000000'}
+                bg={selectedCategory === null ? bgPrimary : bgSecondary}
+                color={selectedCategory === null ? bgSecondary : textSecondary}
                 border="2px solid"
-                borderColor="#000000"
+                borderColor={borderPrimary}
                 borderRadius="full"
                 onClick={() => setSelectedCategory(null)}
                 _hover={{
-                  bg: selectedCategory === null ? '#000000' : '#CCCCCC',
+                  bg: selectedCategory === null ? bgPrimary : borderSecondary,
                 }}
               >
                 All Categories
@@ -328,14 +339,14 @@ function App() {
                 <Button
                   key={category}
                   size="sm"
-                  bg={selectedCategory === category ? '#000000' : '#E5E5E5'}
-                  color={selectedCategory === category ? '#E5E5E5' : '#000000'}
+                  bg={selectedCategory === category ? bgPrimary : bgSecondary}
+                  color={selectedCategory === category ? bgSecondary : textSecondary}
                   border="2px solid"
-                  borderColor="#000000"
+                  borderColor={borderPrimary}
                   borderRadius="full"
                   onClick={() => setSelectedCategory(category)}
                   _hover={{
-                    bg: selectedCategory === category ? '#000000' : '#CCCCCC',
+                    bg: selectedCategory === category ? bgPrimary : borderSecondary,
                   }}
                 >
                   {category}

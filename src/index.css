@@ -14,13 +14,39 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* Light theme colors */
+  --bg-primary: #000000;
+  --bg-secondary: #E5E5E5;
+  --bg-tertiary: #FFFFFF;
+  --text-primary: #FFFFFF;
+  --text-secondary: #000000;
+  --text-tertiary: #666666;
+  --text-muted: #CCCCCC;
+  --border-primary: #000000;
+  --border-secondary: #CCCCCC;
+}
+
+.dark {
+  /* Dark theme colors */
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --bg-tertiary: #3d3d3d;
+  --text-primary: #FFFFFF;
+  --text-secondary: #E5E5E5;
+  --text-tertiary: #999999;
+  --text-muted: #666666;
+  --border-primary: #4d4d4d;
+  --border-secondary: #3d3d3d;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background: #000000;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #root {

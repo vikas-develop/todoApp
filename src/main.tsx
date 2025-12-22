@@ -11,11 +11,12 @@ createRoot(document.getElementById('root')!).render(
       <App />
       <Toaster 
         position="top-right"
+        theme="light"
         toastOptions={{
           style: {
-            background: '#E5E5E5',
-            color: '#000000',
-            border: '2px solid #000000',
+            background: 'var(--bg-secondary)',
+            color: 'var(--text-secondary)',
+            border: '2px solid var(--border-primary)',
             borderRadius: '12px',
           },
         }}
